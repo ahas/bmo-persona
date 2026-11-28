@@ -7,16 +7,18 @@
 install = 1
 
 [[needs]]
+build = true
 program = "cargo"
 what = "Rust's Cargo, which builds and runs the installer that writes the brain file: `curl https://sh.rustup.rs -sSf | sh`."
 
 [[needs]]
+build = true
 program = "cc"
 what = "A C toolchain, whose linker Cargo links the installer with: the `build-essential` package."
 
 [[needs]]
-check = "python3 -c 'import tomllib'"
-what = "Python 3.11 or later, which fills the layers' placeholders from the values file: the `python3` package."
+check = "for py in python3.13 python3.12 python3.11 python3; do command -v $py > /dev/null && $py -c 'import tomllib' 2> /dev/null && exit 0; done; exit 1"
+what = "Python 3.11 or later, which fills the layers' placeholders from the values file: the `python3` package, or `python3.11` beside an older one (Ubuntu 22.04)."
 
 [[needs]]
 program = "curl"
@@ -57,7 +59,10 @@ BRAIN_AGENT_KEY={{value.agent.name}}
 id = "place"
 run = '''
 set -eu
-python3 -I - "$BMO_DATA_DIR" <<'PYTHON'
+# The newest Python of 3.11 or above standing, whose tomllib reads the values; a system whose python3 is older
+# carries python3.11 beside it (Ubuntu 22.04's package).
+py="$(command -v python3.13 || command -v python3.12 || command -v python3.11 || command -v python3)"
+"$py" -I - "$BMO_DATA_DIR" <<'PYTHON'
 import pathlib, re, shutil, sys, tomllib
 
 data = pathlib.Path(sys.argv[1])
