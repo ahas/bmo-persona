@@ -3,7 +3,8 @@
 # bmo-persona
 
 The persona layers and the lore library of a chat agent, kept as files. The base layer is the persona the
-agent's system prompt carries; tone layers and room layers are laid over it room by room; the lore library
+agent's system prompt carries, BMO's character and manner of speech in every room; a tone layer and room
+layers are laid over it room by room; the lore library
 is an index of chunks the agent is offered as reference. Personal values in the layers are placeholders a
 deployment fills in from its own configuration. The repository runs no service: its checks hold the content
 to the format its readers rely on, a deployment places it where those readers look, and its installer writes

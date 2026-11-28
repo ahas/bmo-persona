@@ -59,7 +59,7 @@ fn the_tree_is_what_the_inventory_maps() {
   let extra: Vec<&String> = tree.difference(&listed).collect();
   assert!(missing.is_empty(), "the inventory maps files the tree lacks: {missing:?}");
   assert!(extra.is_empty(), "the tree holds files the inventory does not map: {extra:?}");
-  assert_eq!(tree.len(), 86, "the content is 86 files");
+  assert_eq!(tree.len(), 85, "the content is 85 files");
 }
 
 #[test]

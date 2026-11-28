@@ -69,8 +69,8 @@ shape 1.
     holds neither the values nor the mapping.
   - **After the filling, no placeholder is left,** and each layer is what its reader read before
     (`format.md`, 「Placeholders」).
-- **The lore goes to the same data tree,** under `docs/lore/`, unchanged. The `bmo` tone layer tells the agent
-  to find a chunk in `docs/lore/index.md`, so this is also the path the agent is told to read.
+- **The lore goes to the same data tree,** under `docs/lore/`, unchanged. The base layer tells the agent to
+  look a question about Ooo up in the brain's lore, which the brain file carries (「The brain file」).
 - **The copy is the deployment's step,** not any unit's code. This repository's testbed declaration
   declares no deployment of its own.
 
@@ -80,7 +80,7 @@ shape 1.
 |---|---|---|---|
 | bmo-receiver | the tone and room layers | its own data tree, `prompts/persona/` | its room module reads a room's file, tone line first, for the tone and room layers of each turn (`format.md`); it reads no base layer and hands no persona to the agency |
 | bmo-receiver | notice of a changed layer or lore piece | its own data tree, `prompts/persona/` and `docs/lore/` | its reload verb watches both trees as documents, and names a changed lore index or chunk to the sessions that hold it |
-| bmo-agency | the base persona | bmo-brain | at a chat launch it asks the agent's brain for its persona rendered of the layer named `persona` alone (`GET /brains/{brainId}/persona?layers=persona`), fills the placeholders from the deployment's values file, and ends the system prompt with it; the agency holds no persona and no lore of its own |
+| bmo-agency | the base persona | bmo-brain | at a chat launch it asks the agent's brain for its persona rendered of the layer named `persona` alone (`GET /brains/{brainId}/persona?layers=persona`), fills the placeholders from the deployment's values file, and opens the system prompt with it; the agency holds no persona and no lore of its own |
 | bmo-brain | the persona pieces and the lore pieces, as a brain file | the installer, run by the operator | `POST /brains/{brainId}/injections` with the file as the body (「The brain file」); the brain keeps each piece as a memory, body and all |
 | bmo-gate | lore pieces for a room that reads the lore | bmo-brain | its `system-documents` gate reads the `lore` memories the brain keeps, one library a layer, and offers them beside the system's own reference documents |
 | bmo-web | the persona as a document root | the unit that serves it | the documents viewer lists the persona root as another unit's, unavailable until a unit serves it as whole documents; it reads no folder by path |

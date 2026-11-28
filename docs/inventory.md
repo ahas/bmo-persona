@@ -17,8 +17,8 @@ What this repository holds, where each file comes from, and what was changed on 
 
 | What | Count | Source |
 |---|---|---|
-| Content files | 86 | `git ls-tree` at the source commit, as above |
-| of which persona layers (`prompts/persona/` → `layers/`) | 7 | the same listing |
+| Content files | 85 | `git ls-tree` at the source commit, as above, less the tone layer merged into the base layer |
+| of which persona layers (`prompts/persona/` → `layers/`) | 6 | the same listing, less `prompts/persona/bmo.md`, merged into `layers/base.md` |
 | of which lore (`docs/lore/` → `lore/`) | 79 | the same listing: 5 top-level files and 74 chunks |
 | Crates | 0 | #301: a data repository has no code; the installer in `src/` is this repository's own (`boundary.md`, 「The brain file」) |
 | Packages | 0 | #301, as above |
@@ -28,14 +28,15 @@ What this repository holds, where each file comes from, and what was changed on 
 
 ## Persona layers
 
-`prompts/persona/` → `layers/`, 7 files. The room layers lose the room id they were named by and take
-a neutral slug instead, assigned in the sort order of the source file names. The slug's room is the
+`prompts/persona/` → `layers/`: the source's 7 files stand as 6, since the source's `prompts/persona/bmo.md`,
+the manner of speech of BMO from Ooo, is merged into `layers/base.md` and has no file of its own. The room
+layers lose the room id they were named by and take a neutral slug instead, assigned in the sort order of
+the source file names. The slug's room is the
 deployment's to know (「Placeholders」 below).
 
 | Old path | New path | Replacements |
 |---|---|---|
 | `prompts/persona/base.md` | `layers/base.md` | yes |
-| `prompts/persona/bmo.md` | `layers/bmo.md` | yes |
 | `prompts/persona/cynical.md` | `layers/cynical.md` | yes |
 | `prompts/persona/rooms/<room id>.md`, first in sort order | `layers/rooms/room-a.md` | yes |
 | `prompts/persona/rooms/<room id>.md`, second in sort order | `layers/rooms/room-b.md` | yes |
@@ -190,45 +191,43 @@ way over all 79 files, holds none and is copied unchanged.
 | File | Line | Placeholders |
 |---|---|---|
 | `layers/base.md` | 11 | `owner.name` |
-| `layers/base.md` | 19 | `owner.name` |
-| `layers/base.md` | 24 | `owner.name` |
-| `layers/base.md` | 31 | `owner.name` twice, `owner.id` |
+| `layers/base.md` | 13 | `owner.name` |
 | `layers/base.md` | 33 | `owner.name` |
-| `layers/base.md` | 50 | `owner.name` |
-| `layers/base.md` | 55 | `owner.name` |
-| `layers/base.md` | 64 | `owner.name` |
-| `layers/base.md` | 69 | `owner.name` |
-| `layers/bmo.md` | 10 | `owner.name` |
-| `layers/bmo.md` | 12 | `owner.name` |
-| `layers/bmo.md` | 34 | `owner.name` |
+| `layers/base.md` | 35 | `owner.name` |
+| `layers/base.md` | 46 | `owner.name` |
+| `layers/base.md` | 63 | `owner.name`, `owner.id` |
+| `layers/base.md` | 75 | `owner.name` |
+| `layers/base.md` | 80 | `owner.name` |
+| `layers/base.md` | 89 | `owner.name` |
+| `layers/base.md` | 104 | `owner.name` |
 | `layers/cynical.md` | 5 | `owner.name` |
 | `layers/cynical.md` | 6 | `owner.name` |
-| `layers/rooms/room-a.md` | 3 | `room.title` |
-| `layers/rooms/room-a.md` | 10 | `owner.name` twice, `owner.id` |
-| `layers/rooms/room-a.md` | 11 | `person-1.name`, `person-1.id`, `person-1.called`, `owner.name` |
-| `layers/rooms/room-a.md` | 12 | `person-2.name`, `person-2.id`, `person-2.called`, `owner.name` |
-| `layers/rooms/room-a.md` | 13 | `person-3.name`, `person-3.id`, `person-3.called`, `owner.name` |
-| `layers/rooms/room-b.md` | 3 | `room.title` |
-| `layers/rooms/room-b.md` | 10 | `owner.name` twice, `owner.id` |
-| `layers/rooms/room-b.md` | 11 | `person-1.name`, `person-1.id`, `person-1.called`, `person-1.relation` |
-| `layers/rooms/room-b.md` | 13 | `person-2.name`, `person-2.id`, `person-2.called`, `owner.name`, `person-2.age` |
-| `layers/rooms/room-b.md` | 14 | `person-3.name`, `person-3.id`, `person-3.called`, `owner.name`, `person-3.age` |
-| `layers/rooms/room-b.md` | 15 | `person-4.name`, `person-4.id`, `person-4.called`, `owner.name`, `person-4.age` |
-| `layers/rooms/room-b.md` | 16 | `person-5.name`, `person-5.id`, `person-5.called`, `owner.name`, `person-5.age` |
-| `layers/rooms/room-b.md` | 17 | `bot-1.name` twice, `bot-1.id` |
-| `layers/rooms/room-b.md` | 19 | `bot-1.name` |
-| `layers/rooms/room-b.md` | 21 | `bot-1.name`, `bot-1.handle` |
-| `layers/rooms/room-b.md` | 22 | `bot-1.name` twice |
-| `layers/rooms/room-b.md` | 24 | `owner.name`, `bot-1.name` twice |
-| `layers/rooms/room-b.md` | 25 | `bot-1.name` |
-| `layers/rooms/room-b.md` | 27 | `bot-1.name` three times |
-| `layers/rooms/room-b.md` | 29 | `bot-1.name` |
-| `layers/rooms/room-b.md` | 30 | `bot-1.name` twice |
-| `layers/rooms/room-b.md` | 31 | `bot-1.handle` |
-| `layers/rooms/room-c.md` | 3 | `room.title` |
-| `layers/rooms/room-c.md` | 10 | `owner.name` twice, `owner.id` |
-| `layers/rooms/room-c.md` | 11 | `person-1.name`, `person-1.id`, `person-1.called` |
-| `layers/rooms/room-d.md` | none | its room id was only in its file name |
+| `layers/rooms/room-a.md` | 1 | `room.title` |
+| `layers/rooms/room-a.md` | 8 | `owner.name` twice, `owner.id` |
+| `layers/rooms/room-a.md` | 9 | `person-1.name`, `person-1.id`, `person-1.called`, `owner.name` |
+| `layers/rooms/room-a.md` | 10 | `person-2.name`, `person-2.id`, `person-2.called`, `owner.name` |
+| `layers/rooms/room-a.md` | 11 | `person-3.name`, `person-3.id`, `person-3.called`, `owner.name` |
+| `layers/rooms/room-b.md` | 1 | `room.title` |
+| `layers/rooms/room-b.md` | 8 | `owner.name` twice, `owner.id` |
+| `layers/rooms/room-b.md` | 9 | `person-1.name`, `person-1.id`, `person-1.called`, `person-1.relation` |
+| `layers/rooms/room-b.md` | 11 | `person-2.name`, `person-2.id`, `person-2.called`, `owner.name`, `person-2.age` |
+| `layers/rooms/room-b.md` | 12 | `person-3.name`, `person-3.id`, `person-3.called`, `owner.name`, `person-3.age` |
+| `layers/rooms/room-b.md` | 13 | `person-4.name`, `person-4.id`, `person-4.called`, `owner.name`, `person-4.age` |
+| `layers/rooms/room-b.md` | 14 | `person-5.name`, `person-5.id`, `person-5.called`, `owner.name`, `person-5.age` |
+| `layers/rooms/room-b.md` | 15 | `bot-1.name` three times, `bot-1.id` |
+| `layers/rooms/room-b.md` | 17 | `bot-1.name` |
+| `layers/rooms/room-b.md` | 19 | `bot-1.name`, `bot-1.handle` |
+| `layers/rooms/room-b.md` | 20 | `bot-1.name` twice |
+| `layers/rooms/room-b.md` | 22 | `owner.name`, `bot-1.name` twice |
+| `layers/rooms/room-b.md` | 23 | `bot-1.name` twice |
+| `layers/rooms/room-b.md` | 25 | `bot-1.name` three times |
+| `layers/rooms/room-b.md` | 27 | `bot-1.name` |
+| `layers/rooms/room-b.md` | 28 | `bot-1.name` twice |
+| `layers/rooms/room-b.md` | 29 | `bot-1.handle` |
+| `layers/rooms/room-c.md` | 1 | `room.title` |
+| `layers/rooms/room-c.md` | 8 | `owner.name` twice, `owner.id` |
+| `layers/rooms/room-c.md` | 9 | `person-1.name`, `person-1.id`, `person-1.called` |
+| `layers/rooms/room-d.md` | none | its room id was only in its file name; it holds no room layer |
 
 - **What stays:** the chat platform's name and the names of the agents, which are the persona's own
   registration data. A bot sharing a room goes by a placeholder like its people, so neither its name nor

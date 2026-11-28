@@ -1,5 +1,3 @@
-tone: bmo
-
 # {{room.title}}
 
 - The people of this room and the manner of speech used only here.

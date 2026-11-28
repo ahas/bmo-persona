@@ -8,13 +8,13 @@ keeps to this document reads the content the way the source tree's readers did.
 `layers/` holds three kinds of layer. Each file is markdown, and a reader takes its text trimmed of
 surrounding white space; a missing file reads as empty.
 
-- **The base layer, `layers/base.md`:** the base persona. A chat agent's system prompt carries it after the
-  chat line's own prompt, under the persona header its reader keeps; with an empty base layer the prompt
-  carries none.
-- **The tone layers, one file per tone, named by the tone:** `layers/bmo.md` and `layers/cynical.md`. A tone
-  layer is laid over the base layer for a room that takes it, under the tone header its reader keeps.
+- **The base layer, `layers/base.md`:** the base persona, BMO's character and its manner of speech, the
+  same in every room. A chat agent's system prompt opens with it, before the chat line's own prompt, under
+  the persona header its reader keeps; with an empty base layer the prompt carries none.
+- **The tone layers, one file per tone, named by the tone:** `layers/cynical.md`. A tone layer is laid over
+  the base layer for a room that takes it, under the tone header its reader keeps.
 - **The room layers, `layers/rooms/<slug>.md`:** what one room is and who is in it, laid over the tone layer
-  under the room header its reader keeps. A room with no file has no room layer.
+  under the room header its reader keeps. A room with no file, or an empty one, has no room layer.
 
 ### A room layer's tone line
 
@@ -22,7 +22,8 @@ surrounding white space; a missing file reads as empty.
   characters with no white space, optional spaces or tabs, then the end of the line.
 - **The name chooses the tone layer** of the same name; `none` chooses no tone layer.
 - **The rest of the file after the tone line, trimmed, is the room layer.** A file with no tone line is all
-  room layer, and which tone the room takes is then its reader's default.
+  room layer, and which tone the room takes is then its reader's default. No room layer in this repository
+  carries a tone line.
 - **Every tone line in this repository names a tone layer that exists, or `none`.**
 
 ## Lore
