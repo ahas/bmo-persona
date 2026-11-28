@@ -108,7 +108,12 @@ trap 'rm -rf "$work"' EXIT
 printf 'Authorization: Bearer %s\n' "$(field BRAIN_TOKEN)" > "$work/header"
 base="$(field BRAIN_ADDRESS)"
 brain="$(curl -sf -H @"$work/header" --get --data-urlencode kind=agent --data-urlencode "agentKey=$(field BRAIN_AGENT_KEY)" "$base/brains" | jq -er '.items[0].id')"
-cargo run --quiet --release --bin bmo-persona-install -- --root . --out "$work/persona.sqlite3"
+# The installer a release carries in bin/ where it stands, an install from an artifact's; else built from the checkout.
+if [ -x bin/bmo-persona-install ]; then
+  bin/bmo-persona-install --root . --out "$work/persona.sqlite3"
+else
+  cargo run --quiet --release --bin bmo-persona-install -- --root . --out "$work/persona.sqlite3"
+fi
 curl -sf -o /dev/null -H @"$work/header" -H 'Content-Type: application/vnd.sqlite3' --data-binary @"$work/persona.sqlite3" "$base/brains/$brain/injections"
 '''
 done = '''
