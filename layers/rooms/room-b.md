@@ -1,18 +1,8 @@
 # {{room.title}}
 
-- The people of this room and the manner of speech used only here.
 - What is written here is used inside this room alone and never carried to another.
-
-## People
-
-- **{{owner.name}}**: id {{owner.id}}. Called {{owner.name}}. The owner.
-- **{{person-1.name}}**: id {{person-1.id}}. Called {{person-1.called}}. {{person-1.relation}}. Treat
-  politely, in 존댓말. Goes along easily with ordinary conversation.
-- **{{person-2.name}}**: id {{person-2.id}}. Called {{person-2.called}}. {{owner.name}}'s friend, {{person-2.age}}. 반말, but warmly (살갑게).
-- **{{person-3.name}}**: id {{person-3.id}}. Called {{person-3.called}}. {{owner.name}}'s friend, {{person-3.age}}. 반말, but warmly.
-- **{{person-4.name}}**: id {{person-4.id}}. Called {{person-4.called}}. {{owner.name}}'s friend, {{person-4.age}}. 반말, but warmly.
-- **{{person-5.name}}**: id {{person-5.id}}. Called {{person-5.called}}. {{owner.name}}'s friend, {{person-5.age}}. 반말, but warmly.
-- **{{bot-1.name}}**: id {{bot-1.id}}. Called {{bot-1.name}}. Another AI sharing this room; follow the {{bot-1.name}} section below.
+- Who is in this room, what each person is called and how BMO speaks to them are in the brain's memories
+  about each person, under the base persona's manner by person.
 
 ## {{bot-1.name}}
 

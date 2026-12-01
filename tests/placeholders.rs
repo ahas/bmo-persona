@@ -11,14 +11,10 @@ use support::{PLACEHOLDER, content_files, read, shown};
 /// The keys any layer may hold.
 const EVERY_LAYER: [&str; 2] = ["owner.name", "owner.id"];
 
-/// The keys a room layer may hold beside those: the room's own title, and each listed person's and bot's
-/// fields, numbered from one.
-static ROOM_KEY: LazyLock<Regex> = LazyLock::new(|| {
-  Regex::new(
-    r"^(?:room\.title|person-[1-9][0-9]*\.(?:name|id|called|age|relation)|bot-[1-9][0-9]*\.(?:name|id|handle))$",
-  )
-  .expect("a room key")
-});
+/// The keys a room layer may hold beside those: the room's own title, and each bot's fields, numbered from
+/// one. A room's people stand in no layer (`docs/format.md`), so no person key is among them.
+static ROOM_KEY: LazyLock<Regex> =
+  LazyLock::new(|| Regex::new(r"^(?:room\.title|bot-[1-9][0-9]*\.(?:name|handle))$").expect("a room key"));
 
 /// What is wrong with the placeholders of one file at `path`.
 fn wrong(path: &str, text: &str) -> Vec<String> {
@@ -55,18 +51,18 @@ fn the_rules_name_what_they_should() {
   assert!(
     wrong(
       "layers/rooms/room-a.md",
-      "# {{room.title}}\n{{person-12.called}} {{bot-1.name}} {{bot-1.handle}}"
+      "# {{room.title}}\n{{bot-12.name}} {{bot-1.name}} {{bot-1.handle}}"
     )
     .is_empty()
   );
   assert_eq!(wrong("layers/base.md", "{{room.title}}"), ["layers/base.md: room.title"]);
   assert_eq!(
-    wrong("layers/rooms/room-a.md", "{{person-0.name}}"),
-    ["layers/rooms/room-a.md: person-0.name"]
+    wrong("layers/rooms/room-a.md", "{{bot-0.name}}"),
+    ["layers/rooms/room-a.md: bot-0.name"]
   );
   assert_eq!(
-    wrong("layers/rooms/room-a.md", "{{person-1.email}}"),
-    ["layers/rooms/room-a.md: person-1.email"]
+    wrong("layers/rooms/room-a.md", "{{person-1.name}}"),
+    ["layers/rooms/room-a.md: person-1.name"]
   );
   assert_eq!(
     wrong("layers/rooms/room-a.md", "{{bot-1.email}}"),

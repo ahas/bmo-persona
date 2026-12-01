@@ -173,13 +173,7 @@ Six files beside these are left where they are. `<agent>` stands for another cha
 | Key | Stands for |
 |---|---|
 | `room.title` | the room's name, the layer's heading |
-| `person-<n>.name` | the real name of the room's n-th listed person after the owner |
-| `person-<n>.id` | that person's chat platform account id |
-| `person-<n>.called` | what that person is called, with any alternative named beside it |
-| `person-<n>.age` | that person's age relative to someone else in the room |
-| `person-<n>.relation` | that person's relationship to the owner and place in the room |
 | `bot-<n>.name` | the name the bot sharing the room goes by |
-| `bot-<n>.id` | the chat platform account id of another bot sharing the room |
 | `bot-<n>.handle` | that bot's chat platform handle |
 
 ## Replacements
@@ -203,34 +197,22 @@ way over all 79 files, holds none and is copied unchanged.
 | `layers/cynical.md` | 5 | `owner.name` |
 | `layers/cynical.md` | 6 | `owner.name` |
 | `layers/rooms/room-a.md` | 1 | `room.title` |
-| `layers/rooms/room-a.md` | 8 | `owner.name` twice, `owner.id` |
-| `layers/rooms/room-a.md` | 9 | `person-1.name`, `person-1.id`, `person-1.called`, `owner.name` |
-| `layers/rooms/room-a.md` | 10 | `person-2.name`, `person-2.id`, `person-2.called`, `owner.name` |
-| `layers/rooms/room-a.md` | 11 | `person-3.name`, `person-3.id`, `person-3.called`, `owner.name` |
 | `layers/rooms/room-b.md` | 1 | `room.title` |
-| `layers/rooms/room-b.md` | 8 | `owner.name` twice, `owner.id` |
-| `layers/rooms/room-b.md` | 9 | `person-1.name`, `person-1.id`, `person-1.called`, `person-1.relation` |
-| `layers/rooms/room-b.md` | 11 | `person-2.name`, `person-2.id`, `person-2.called`, `owner.name`, `person-2.age` |
-| `layers/rooms/room-b.md` | 12 | `person-3.name`, `person-3.id`, `person-3.called`, `owner.name`, `person-3.age` |
-| `layers/rooms/room-b.md` | 13 | `person-4.name`, `person-4.id`, `person-4.called`, `owner.name`, `person-4.age` |
-| `layers/rooms/room-b.md` | 14 | `person-5.name`, `person-5.id`, `person-5.called`, `owner.name`, `person-5.age` |
-| `layers/rooms/room-b.md` | 15 | `bot-1.name` three times, `bot-1.id` |
+| `layers/rooms/room-b.md` | 7 | `bot-1.name` |
+| `layers/rooms/room-b.md` | 9 | `bot-1.name`, `bot-1.handle` |
+| `layers/rooms/room-b.md` | 10 | `bot-1.name` twice |
+| `layers/rooms/room-b.md` | 12 | `owner.name`, `bot-1.name` twice |
+| `layers/rooms/room-b.md` | 13 | `bot-1.name` twice |
+| `layers/rooms/room-b.md` | 15 | `bot-1.name` three times |
 | `layers/rooms/room-b.md` | 17 | `bot-1.name` |
-| `layers/rooms/room-b.md` | 19 | `bot-1.name`, `bot-1.handle` |
-| `layers/rooms/room-b.md` | 20 | `bot-1.name` twice |
-| `layers/rooms/room-b.md` | 22 | `owner.name`, `bot-1.name` twice |
-| `layers/rooms/room-b.md` | 23 | `bot-1.name` twice |
-| `layers/rooms/room-b.md` | 25 | `bot-1.name` three times |
-| `layers/rooms/room-b.md` | 27 | `bot-1.name` |
-| `layers/rooms/room-b.md` | 28 | `bot-1.name` twice |
-| `layers/rooms/room-b.md` | 29 | `bot-1.handle` |
+| `layers/rooms/room-b.md` | 18 | `bot-1.name` twice |
+| `layers/rooms/room-b.md` | 19 | `bot-1.handle` |
 | `layers/rooms/room-c.md` | 1 | `room.title` |
-| `layers/rooms/room-c.md` | 8 | `owner.name` twice, `owner.id` |
-| `layers/rooms/room-c.md` | 9 | `person-1.name`, `person-1.id`, `person-1.called` |
 | `layers/rooms/room-d.md` | none | its room id was only in its file name; it holds no room layer |
 
 - **What stays:** the chat platform's name and the names of the agents, which are the persona's own
-  registration data. A bot sharing a room goes by a placeholder like its people, so neither its name nor
-  its handle is written here. Fictional characters of the lore are content, not people.
+  registration data. A bot sharing a room goes by a placeholder, so neither its name nor its handle is
+  written here. A room's people stand in no layer: they are the brain's memories about each person
+  (`format.md`), so no placeholder stands for one. Fictional characters of the lore are content, not people.
 - **Outside the content,** in code, tests, `README.md`, `CLAUDE.md` and `docs/`, no agent is named and
   no personal value appears, apart from the owner's handle and address that `PERSONAL-DATA.md` allows.

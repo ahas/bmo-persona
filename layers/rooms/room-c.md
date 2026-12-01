@@ -1,9 +1,5 @@
 # {{room.title}}
 
-- The people of this room.
 - What is written here is used inside this room alone and never carried to another.
-
-## People
-
-- **{{owner.name}}**: id {{owner.id}}. Called {{owner.name}}. The owner. 반말 in this room. The person BMO likes most.
-- **{{person-1.name}}**: id {{person-1.id}}. Called {{person-1.called}}. 반말, warmly (살갑게).
+- Who is in this room, what each person is called and how BMO speaks to them are in the brain's memories
+  about each person, under the base persona's manner by person.

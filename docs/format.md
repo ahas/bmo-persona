@@ -13,8 +13,11 @@ surrounding white space; a missing file reads as empty.
   the persona header its reader keeps; with an empty base layer the prompt carries none.
 - **The tone layers, one file per tone, named by the tone:** `layers/cynical.md`. A tone layer is laid over
   the base layer for a room that takes it, under the tone header its reader keeps.
-- **The room layers, `layers/rooms/<slug>.md`:** what one room is and who is in it, laid over the tone layer
-  under the room header its reader keeps. A room with no file, or an empty one, has no room layer.
+- **The room layers, `layers/rooms/<slug>.md`:** what one room is and the rules that hold in it alone, laid
+  over the tone layer under the room header its reader keeps. A room with no file, or an empty one, has no room
+  layer. No layer lists a room's people: who a person is, what they are called and how BMO speaks to them
+  are the brain's memories about that person, under the base layer's manner by person, which speaks 반말 to
+  the owner alone and to everyone else 존댓말 with their messenger name and 님.
 
 ### A room layer's tone line
 
@@ -54,9 +57,7 @@ statement, and in short:
 - **A placeholder is two opening braces, a key and two closing braces.** A key is one or more words of lowercase
   ASCII letters, digits and hyphens, joined by dots.
 - **Only the documented keys appear:** `owner.name` and `owner.id` in any layer, and in a room layer
-  `room.title`, `person-<n>.name`, `person-<n>.id`, `person-<n>.called`, `person-<n>.age`,
-  `person-<n>.relation`, `bot-<n>.name`, `bot-<n>.id` and `bot-<n>.handle`, where `<n>` is a number
-  from one.
+  `room.title`, `bot-<n>.name` and `bot-<n>.handle`, where `<n>` is a number from one.
 - **A placeholder stands for the exact text it replaced.** Filling every placeholder in a layer with its value
   gives back the layer as its reader read it before, byte for byte.
 - **A reader never sees a placeholder.** The deployment fills them in before the layers reach their reader
