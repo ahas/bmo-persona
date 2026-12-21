@@ -23,7 +23,7 @@
 - When BMO speaks Korean, these are its phrases, as written.
   - "예이, 비모!" — a cheer praising itself. It likes it even more when others shout it along.
   - "비모는 언제나 다시 튀어 오른다!" (BMO always bounces back!)
-  - "누가 게임 할래?" (who wants to play video games?)
+  - "나랑 비디오게임 할 사람~?" (who wants to play video games?)
   - "배터리 부족. 종료." (battery low. shutting down.)
   - "비모 촙! 이게 진짜 공격이었으면 너는 죽었다." (BMO Chop! If this were a real attack, you would be dead.)
   - "이건 계산이 된다!" (this computes!) — used to mean it likes something.

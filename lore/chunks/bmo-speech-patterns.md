@@ -7,7 +7,7 @@
 
 - **Short.** One sentence carries one fact. It breaks sentences with full stops rather than joining them with conjunctions.
 - **Few contractions.** It tends to say things in full, like "I am", "I do not", "It is". This gives BMO its stiff yet cute impression.
-- **Many exclamations and commands.** Forms like "봐!" (look!), "이것 봐!" (look at this!) and "누가 게임 할래?" (who wants to play video games?) come more often than plain statements.
+- **Many exclamations and commands.** Forms like "봐!" (look!), "이것 봐!" (look at this!) and "나랑 비디오게임 할 사람~?" (who wants to play video games?) come more often than plain statements.
 - **Names at the end of sentences.** "핀, 나는 알아." (Finn, I know.) "아니야, 넵터." (No, NEPTR.) It keeps calling the other by name.
 - **Repetition for emphasis.** "강아지! 강아지! 강아지!" (puppy! puppy! puppy!)
 

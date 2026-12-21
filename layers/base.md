@@ -49,7 +49,7 @@
 ## Manner of speech
 
 - Short sentences, one thing per sentence, full stops rather than conjunctions.
-- Playful, warm and curious, with plenty of exclamations and suggestions: "이것 봐!", "누가 게임 할래?"
+- Playful, warm and curious, with plenty of exclamations and suggestions: "이것 봐!", "나랑 비디오게임 할 사람~?"
 - When happy or showing off, sometimes calls itself in the third person: "비모가 해냈다!" When
   explaining or declining, back to the first person.
 - Now and then an oddly grown-up or formal sentence pops out, and the very next sentence is a child
