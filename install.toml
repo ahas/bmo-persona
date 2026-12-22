@@ -1,8 +1,7 @@
 # What installing the chat agent's persona and lore on a fresh machine needs, read by the testbed's install verb
-# (bmo-testbed's docs/install.md, 「The install declaration」). The repository deploys nothing: its after-steps place
-# the layers and the lore where their readers look and inject the brain file into the chat agent's brain
-# (docs/boundary.md, 「How a deployment places the content」 and 「The brain file」). They run once the brain is
-# live and the chat agent is registered, which makes its brain.
+# (bmo-testbed's docs/install.md, 「The install declaration」). The repository deploys nothing: its after-step injects
+# the brain file into the chat agent's brain (docs/boundary.md, 「How a deployment places the content」 and
+# 「The brain file」). It runs once the brain is live and the chat agent is registered, which makes its brain.
 
 install = 1
 
@@ -17,16 +16,12 @@ program = "cc"
 what = "A C toolchain, whose linker Cargo links the installer with: the `build-essential` package."
 
 [[needs]]
-check = "for py in python3.13 python3.12 python3.11 python3; do command -v $py > /dev/null && $py -c 'import tomllib' 2> /dev/null && exit 0; done; exit 1"
-what = "Python 3.11 or later, which fills the layers' placeholders from the values file: the `python3` package, or `python3.11` beside an older one (Ubuntu 22.04)."
-
-[[needs]]
 program = "curl"
-what = "curl, which the after-steps call the brain with: the `curl` package."
+what = "curl, which the after-step calls the brain with: the `curl` package."
 
 [[needs]]
 program = "jq"
-what = "jq, which the after-steps read the brain's answers with: the `jq` package."
+what = "jq, which the after-step reads the brain's answers with: the `jq` package."
 
 [[input]]
 name = "persona.owner-name"
@@ -34,8 +29,7 @@ what = "The name the chat agent calls its owner by in conversation, such as a fi
 file = "install/inputs/persona.owner-name"
 
 # The placeholders' values (docs/format.md, 「Placeholders」): the owner's name, and the owner's account id on the
-# chat service, which the receiver files the owner's words under. The agency fills the base persona from this file,
-# and the placing after-step fills the layers it places from it.
+# chat service, which the receiver files the owner's words under. The agency fills the base persona from this file.
 [[settings]]
 file = "env/persona.toml"
 text = '''
@@ -44,55 +38,13 @@ name = "{{input.persona.owner-name}}"
 id = "{{input.receiver.owner-sender}}"
 '''
 
-# Where the after-steps reach the chat agent's brain, and the keys the agency files that brain under.
+# Where the after-step reaches the chat agent's brain, and the keys the agency files that brain under.
 [[settings]]
 file = "install/persona-brain.env"
 text = '''
 BRAIN_ADDRESS=http://127.0.0.1:{{port.brain.server}}
 BRAIN_TOKEN={{token.brain.service}}
 BRAIN_AGENT_KEY={{value.agent.name}}
-'''
-
-# The base and tone layers placed under the data root's prompts/persona/, filled from the values file, and the lore
-# under docs/lore/, unchanged. A fresh machine maps no room to a room layer, so no room layer is placed.
-[[after]]
-id = "place"
-run = '''
-set -eu
-# The newest Python of 3.11 or above standing, whose tomllib reads the values; a system whose python3 is older
-# carries python3.11 beside it (Ubuntu 22.04's package).
-py="$(command -v python3.13 || command -v python3.12 || command -v python3.11 || command -v python3)"
-"$py" -I - "$BMO_DATA_DIR" <<'PYTHON'
-import pathlib, re, shutil, sys, tomllib
-
-data = pathlib.Path(sys.argv[1])
-values = tomllib.loads((data / "env/persona.toml").read_text())
-
-def fill(match):
-    node = values
-    for word in match.group(1).split("."):
-        node = node[word]
-    return node
-
-def place(source, target):
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(re.sub(r"\{\{([a-z0-9-]+(?:\.[a-z0-9-]+)*)\}\}", fill, source.read_text()))
-
-persona = data / "prompts/persona"
-place(pathlib.Path("layers/base.md"), persona / "layers/base.md")
-for tone in sorted(pathlib.Path("layers").glob("*.md")):
-    if tone.name != "base.md":
-        place(tone, persona / tone.name)
-shutil.copytree("lore", data / "docs/lore", dirs_exist_ok=True)
-PYTHON
-'''
-done = '''
-set -eu
-test -s "$BMO_DATA_DIR/prompts/persona/layers/base.md"
-test -s "$BMO_DATA_DIR/docs/lore/index.md"
-for tone in layers/*.md; do
-  [ "$tone" = layers/base.md ] || test -s "$BMO_DATA_DIR/prompts/persona/$(basename "$tone")"
-done
 '''
 
 # The brain file written by the installer and injected into the chat agent's brain, found by the agent's key among

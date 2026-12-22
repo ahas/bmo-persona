@@ -5,7 +5,7 @@ These rules hold every change to this repository.
 ## The documents come first
 
 - `docs/` is the canonical statement of what the repository holds and how it is read: `docs/format.md`
-  for the shape of the layers, the lore index and the placeholders, `docs/boundary.md` for who receives
+  for the shape of the base layer, the lore index and the placeholders, `docs/boundary.md` for who receives
   the content and how, and `docs/PERSONAL-DATA.md` for the values that never enter the repository.
 - A change that would make a document wrong or incomplete repairs the document first, stating what is
   true now, and the content or the checks are changed to match.
@@ -15,8 +15,8 @@ These rules hold every change to this repository.
 ## Boundaries
 
 - **The repository is content, not a service.** It runs no server, exposes no API and calls no unit. No
-  unit's code reads it by its path: a deployment copies the content into the tree of the unit that reads
-  it, and the installer writes it as a brain file the operator injects (`docs/boundary.md`).
+  unit's code reads it by its path: the installer writes the content as a brain file, which is injected
+  into the brain that serves it (`docs/boundary.md`).
 - **The installer knows the brain file's shape and nothing else of the brain.** It writes the tables with
   SQLite directly, as the brain's boundary states them, and takes no crate of the brain's.
 - **Dependencies:** registry crates for the installer and the checks, and nothing from another

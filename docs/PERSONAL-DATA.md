@@ -11,13 +11,13 @@ What this repository never holds, where a personal value lives instead, and the 
 5. A line of a real conversation.
 
 None of these goes into code, a code comment, a document, a test fixture or a commit message. The
-content holds the same rule in its own way: a personal value in a persona layer or the lore is a
-placeholder whose value the deployment fills in.
+content holds the same rule in its own way: a personal value in the persona layer is a
+placeholder whose value the deployment keeps, and the lore holds none.
 
 ## Where the value lives instead
 
-1. The deployment keeps every value in its own configuration, outside every repository, and fills each
-   placeholder as it places the layers.
+1. The deployment keeps every value in its own configuration, outside every repository, and each
+   placeholder is filled from it when the persona is read.
 2. An example written here uses a neutral name, never a value taken from a person, a room or a machine.
 3. A test fixture is written the same way: its names, addresses and ids are invented and neutral.
 

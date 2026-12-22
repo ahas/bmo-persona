@@ -2,13 +2,11 @@
 
 # bmo-persona
 
-The persona layers and the lore library of a chat agent, kept as files. The base layer is the persona the
-agent's system prompt carries, BMO's character and manner of speech in every room; a tone layer and room
-layers are laid over it room by room; the lore library
-is an index of chunks the agent is offered as reference. Personal values in the layers are placeholders a
-deployment fills in from its own configuration. The repository runs no service: its checks hold the content
-to the format its readers rely on, a deployment places it where those readers look, and its installer writes
-it as a brain file for the chat agent's brain.
+The base persona and the lore library of a chat agent, kept as files. The base layer is the persona the
+agent's system prompt carries, BMO's character and manner of speech in every room; the lore library is an
+index of chunks the agent is offered as reference. Personal values in the base layer are placeholders filled
+from the deployment's own configuration. The repository runs no service: its checks hold the content to the
+format its readers rely on, and its installer writes it as a brain file for the chat agent's brain.
 
 ## Layout
 
@@ -20,14 +18,14 @@ it as a brain file for the chat agent's brain.
 | `tests/` | The checks that hold the content to its format, and the installer's test |
 | `docs/` | The canonical statements of the format, the boundary and personal data |
 
-At the root stand the Cargo manifest of the installer and the checks, the version, `testbed.toml` with its Korean ledger, `install.toml` (what installing the content on a fresh machine needs, read by the testbed's install verb), `rustfmt.toml`, the MIT `LICENSE` and `CLAUDE.md`.
+At the root stand the Cargo manifest of the installer and the checks, `testbed.toml` with its Korean ledger, `install.toml` (what installing the content on a fresh machine needs, read by the testbed's install verb), `rustfmt.toml`, the MIT `LICENSE` and `CLAUDE.md`.
 
 ## Documents
 
 | Document | States |
 |---|---|
 | `docs/format.md` | The shape of the base layer, the lore index and its chunks, and the placeholders |
-| `docs/boundary.md` | What the repository offers, how a deployment places it, the brain file the installer writes, which unit receives what, and where each reader of the source tree goes |
+| `docs/boundary.md` | What the repository offers, the brain file the installer writes, how a deployment places the content, and which unit receives what |
 | `docs/PERSONAL-DATA.md` | The values that never enter the repository, the two it allows, and the check that holds them |
 
 ## Version

@@ -40,8 +40,6 @@ A personal value in the persona layer is replaced by a placeholder.
   ASCII letters, digits and hyphens, joined by dots.
 - **Only the keys `owner.name` and `owner.id` appear.** Their values are the deployment's, kept outside every
   repository.
-- **A placeholder stands for the exact text it replaced.** Filling every placeholder in the layer with its value
-  gives back the layer as its reader read it before, byte for byte.
-- **A reader never sees a placeholder.** The deployment fills them in before the layer reaches its reader
-  (`boundary.md`).
+- **The brain keeps a placeholder as it stands.** The unit that opens a prompt with the persona fills each one
+  from the deployment's values first, so no prompt holds a placeholder (`boundary.md`).
 - **The lore holds no placeholders.**
