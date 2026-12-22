@@ -6,11 +6,9 @@ These rules hold every change to this repository.
 
 - `docs/` is the canonical statement of what the repository holds and how it is read: `docs/format.md`
   for the shape of the layers, the lore index and the placeholders, `docs/boundary.md` for who receives
-  the content and how, `docs/inventory.md` for every file, where it comes from and what replaced its
-  personal values, and `docs/PERSONAL-DATA.md` for the values that never enter the repository.
+  the content and how, and `docs/PERSONAL-DATA.md` for the values that never enter the repository.
 - A change that would make a document wrong or incomplete repairs the document first, stating what is
-  true now, and the content or the checks are changed to match. A file added, removed or renamed is
-  added to, removed from or renamed in the inventory in the same commit.
+  true now, and the content or the checks are changed to match.
 - A document states what is true now: no change history, no rationale told through an earlier design,
   no pasted source, signature or config fragment, and no file-and-line pins.
 
@@ -22,9 +20,9 @@ These rules hold every change to this repository.
 - **The installer knows the brain file's shape and nothing else of the brain.** It writes the tables with
   SQLite directly, as the brain's boundary states them, and takes no crate of the brain's.
 - **Dependencies:** registry crates for the installer and the checks, and nothing from another
-  repository, the base libraries included. The dependency check in `tests/` holds this.
-- **No hand-written parser for a general format.** Markdown and TOML are read by a maintained library;
-  the index lines, tone lines and placeholders are this repository's own syntax and are read by pattern.
+  repository, the base libraries included. The `dependencies` quick check of `testbed.toml` holds this.
+- **No hand-written parser for a general format.** Markdown is read by a maintained library; the
+  index lines and placeholders are this repository's own syntax and are read by pattern.
 
 ## Language
 
@@ -32,8 +30,8 @@ These rules hold every change to this repository.
   them, Korean included, and are never translated here.
 - **Everything else is English:** the checks, their messages, the documents, `README.md`, this file,
   commit messages and branch names. The README's Korean, Japanese and Chinese translations stand beside
-  `README.md`, which stays the original. No Korean in code or tests; the Hangul check in `tests/` and the
-  testbed's `korean` check hold this.
+  `README.md`, which stays the original. No Korean in code or tests; the `korean` quick check of
+  `testbed.toml` holds this.
 - **No personal data anywhere.** A personal value in the content is a placeholder whose value the
   deployment keeps (`docs/format.md`, 「Placeholders」); the personal-value check in `tests/` holds the
   shapes such a value takes, and `docs/PERSONAL-DATA.md` states the rule. Outside the content no agent
@@ -42,7 +40,7 @@ These rules hold every change to this repository.
 ## Layout
 
 - One Cargo package at the root holding the installer and the checks, no other build tool's manifest,
-  and no directory named after its parent; the layout check in `tests/` holds these.
+  and no directory named after its parent.
 - The content lives in `layers/` and `lore/`; the installer lives in `src/`; the checks live in `tests/`.
 
 ## The stages of a change

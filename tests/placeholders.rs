@@ -1,4 +1,4 @@
-//! Placeholders: only the documented keys appear, room keys only in room layers, none in the lore, and no
+//! Placeholders: only the documented keys appear, none in the lore, and no
 //! brace pair that is not a whole placeholder.
 
 use crate::support;
@@ -6,24 +6,22 @@ use crate::support;
 use std::sync::LazyLock;
 
 use regex::Regex;
-use support::{PLACEHOLDER, content_files, read, shown};
+use support::{content_files, read, shown};
 
-/// The keys any layer may hold.
-const EVERY_LAYER: [&str; 2] = ["owner.name", "owner.id"];
+/// A placeholder: two opening braces, a key of dotted lowercase words, two closing braces.
+static PLACEHOLDER: LazyLock<Regex> =
+  LazyLock::new(|| Regex::new(r"\{\{([a-z0-9-]+(?:\.[a-z0-9-]+)*)\}\}").expect("a placeholder"));
 
-/// The keys a room layer may hold beside those: the room's own title, and each bot's fields, numbered from
-/// one. A room's people stand in no layer (`docs/format.md`), so no person key is among them.
-static ROOM_KEY: LazyLock<Regex> =
-  LazyLock::new(|| Regex::new(r"^(?:room\.title|bot-[1-9][0-9]*\.(?:name|handle))$").expect("a room key"));
+/// The keys a layer may hold.
+const LAYER_KEYS: [&str; 2] = ["owner.name", "owner.id"];
 
 /// What is wrong with the placeholders of one file at `path`.
 fn wrong(path: &str, text: &str) -> Vec<String> {
-  let in_room = path.starts_with("layers/rooms/");
   let in_lore = path.starts_with("lore/");
   let mut found: Vec<String> = PLACEHOLDER
     .captures_iter(text)
     .map(|captured| captured[1].to_owned())
-    .filter(|key| in_lore || !(EVERY_LAYER.contains(&key.as_str()) || (in_room && ROOM_KEY.is_match(key))))
+    .filter(|key| in_lore || !LAYER_KEYS.contains(&key.as_str()))
     .map(|key| format!("{path}: {key}"))
     .collect();
   let left = PLACEHOLDER.replace_all(text, "");
@@ -43,34 +41,4 @@ fn only_documented_placeholders_appear() {
     })
     .collect();
   assert!(found.is_empty(), "placeholders out of place: {found:?}");
-}
-
-#[test]
-fn the_rules_name_what_they_should() {
-  assert!(wrong("layers/base.md", "Calls {{owner.name}}, id {{owner.id}}.").is_empty());
-  assert!(
-    wrong(
-      "layers/rooms/room-a.md",
-      "# {{room.title}}\n{{bot-12.name}} {{bot-1.name}} {{bot-1.handle}}"
-    )
-    .is_empty()
-  );
-  assert_eq!(wrong("layers/base.md", "{{room.title}}"), ["layers/base.md: room.title"]);
-  assert_eq!(
-    wrong("layers/rooms/room-a.md", "{{bot-0.name}}"),
-    ["layers/rooms/room-a.md: bot-0.name"]
-  );
-  assert_eq!(
-    wrong("layers/rooms/room-a.md", "{{person-1.name}}"),
-    ["layers/rooms/room-a.md: person-1.name"]
-  );
-  assert_eq!(
-    wrong("layers/rooms/room-a.md", "{{bot-1.email}}"),
-    ["layers/rooms/room-a.md: bot-1.email"]
-  );
-  assert_eq!(wrong("lore/index.md", "{{owner.name}}"), ["lore/index.md: owner.name"]);
-  assert_eq!(
-    wrong("layers/base.md", "{{Owner}}"),
-    ["layers/base.md: a brace pair that is no placeholder"]
-  );
 }

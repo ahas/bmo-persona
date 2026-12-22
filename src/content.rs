@@ -1,9 +1,9 @@
-//! The content as `docs/format.md` states it: the persona layers with their tone lines, and the lore index
-//! with its entries, its sections and its chunks.
+//! The content as `docs/format.md` states it: the base persona layer, and the lore index with its entries,
+//! its sections and its chunks.
 
 use std::fs;
 use std::io;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::LazyLock;
 
 use pulldown_cmark::{Event, HeadingLevel, Parser, Tag, TagEnd};
@@ -53,20 +53,6 @@ fn located(index: &str) -> Vec<(usize, Entry)> {
     kept.push((at, entry));
   }
   kept
-}
-
-/// Every line of `index` that is an entry, in order, slug and all, duplicates included.
-pub fn entry_lines(index: &str) -> Vec<String> {
-  index
-    .lines()
-    .filter_map(|line| ENTRY.captures(line).map(|found| found[1].to_owned()))
-    .collect()
-}
-
-/// The entries of `index` as a reader takes them: the first line with a slug wins, positions count the
-/// kept entries from zero, and a line of any other shape is skipped.
-pub fn entries(index: &str) -> Vec<Entry> {
-  located(index).into_iter().map(|(_, entry)| entry).collect()
 }
 
 /// A section of the index: a level-two heading and the entries under it, or no heading for the entries
@@ -120,47 +106,6 @@ pub fn sections(index: &str) -> Vec<Section> {
   sections
 }
 
-/// A slug: one or more lowercase ASCII letters, digits and hyphens.
-pub fn is_slug(text: &str) -> bool {
-  !text.is_empty() && text.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
-}
-
-/// A room layer's opening tone line: `tone:`, spaces or tabs, one name with no white space, spaces or tabs,
-/// then the end of the line.
-static TONE: LazyLock<Regex> =
-  LazyLock::new(|| Regex::new(r"^tone:[ \t]*(\S+)[ \t]*(?:\n|$)").expect("a tone line"));
-
-/// The tone a room layer's text opens with, read from the text trimmed as its reader trims it; `None`
-/// where it has no tone line.
-pub fn tone(room: &str) -> Option<String> {
-  TONE.captures(room.trim()).map(|found| found[1].to_owned())
-}
-
-/// A room layer as its reader takes it: the text trimmed, and after its tone line the rest, trimmed.
-pub fn room_layer(room: &str) -> &str {
-  let trimmed = room.trim();
-  match TONE.find(trimmed) {
-    Some(line) => trimmed[line.end()..].trim(),
-    None => trimmed,
-  }
-}
-
-/// What a persona layer is.
-#[derive(Debug, PartialEq, Eq)]
-pub enum LayerKind {
-  Base,
-  Tone(String),
-  Room { slug: String, tone: Option<String> },
-}
-
-/// A persona layer as its reader takes it, with the path it is read from.
-#[derive(Debug)]
-pub struct PersonaLayer {
-  pub kind: LayerKind,
-  pub source: String,
-  pub text: String,
-}
-
 /// A lore piece: an index entry with its chunk, and the path the chunk is read from.
 #[derive(Debug)]
 pub struct LorePiece {
@@ -176,11 +121,13 @@ pub struct LoreSection {
   pub pieces: Vec<LorePiece>,
 }
 
-/// The content tree: the persona layers, the base layer first, then the tone layers by name, then the room
-/// layers by slug; and the lore, section by section.
+/// The base persona layer's file.
+pub const BASE_LAYER: &str = "layers/base.md";
+
+/// The content tree: the base persona layer's text, trimmed; and the lore, section by section.
 #[derive(Debug)]
 pub struct Content {
-  pub persona: Vec<PersonaLayer>,
+  pub base: String,
   pub lore: Vec<LoreSection>,
 }
 
@@ -197,57 +144,10 @@ fn layer_text(root: &Path, relative: &str) -> Result<String, Error> {
   }
 }
 
-/// The names, without `.md`, of the markdown files directly in `dir`, sorted; a missing directory holds
-/// none.
-fn markdown_names(root: &Path, dir: &str) -> Result<Vec<String>, Error> {
-  let path: PathBuf = root.join(dir);
-  if !path.is_dir() {
-    return Ok(Vec::new());
-  }
-  let mut names = Vec::new();
-  for entry in fs::read_dir(&path).map_err(|why| Error::at(dir, why))? {
-    let entry = entry.map_err(|why| Error::at(dir, why))?;
-    let name = entry.file_name().to_string_lossy().into_owned();
-    if entry.path().is_file()
-      && let Some(stem) = name.strip_suffix(".md")
-    {
-      names.push(stem.to_owned());
-    }
-  }
-  names.sort();
-  Ok(names)
-}
-
 impl Content {
   /// The content tree standing at `root`.
   pub fn read(root: &Path) -> Result<Self, Error> {
-    let mut persona = vec![PersonaLayer {
-      kind: LayerKind::Base,
-      source: "layers/base.md".to_owned(),
-      text: layer_text(root, "layers/base.md")?.trim().to_owned(),
-    }];
-    for name in markdown_names(root, "layers")?.into_iter().filter(|name| name != "base") {
-      let source = format!("layers/{name}.md");
-      let text = layer_text(root, &source)?.trim().to_owned();
-      persona.push(PersonaLayer {
-        kind: LayerKind::Tone(name),
-        source,
-        text,
-      });
-    }
-    for slug in markdown_names(root, "layers/rooms")? {
-      let source = format!("layers/rooms/{slug}.md");
-      let room = layer_text(root, &source)?;
-      let kind = LayerKind::Room {
-        slug,
-        tone: tone(&room),
-      };
-      persona.push(PersonaLayer {
-        kind,
-        source,
-        text: room_layer(&room).to_owned(),
-      });
-    }
+    let base = layer_text(root, BASE_LAYER)?.trim().to_owned();
 
     let mut lore = Vec::new();
     for section in sections(&text(root, "lore/index.md")?) {
@@ -266,6 +166,6 @@ impl Content {
         pieces,
       });
     }
-    Ok(Self { persona, lore })
+    Ok(Self { base, lore })
   }
 }

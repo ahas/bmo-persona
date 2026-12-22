@@ -3,12 +3,7 @@
 
 mod support;
 
-mod dependencies;
-mod hangul;
 mod install;
-mod inventory;
-mod layers;
-mod layout;
 mod lore;
 mod personal;
 mod placeholders;

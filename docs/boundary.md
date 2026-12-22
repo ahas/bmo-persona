@@ -34,20 +34,16 @@ shape 1.
 - **The tables:** `brain_file` holds one row, shape 1, the moment of writing as `exported_at` in
   milliseconds since the epoch, and the name. `layers` and `memories` hold what follows. `subjects` and
   `memory_subjects` stand empty.
-- **The layers, positioned from zero in this order:** `persona` for the base layer; `persona/tone/<tone>`
-  for each tone layer, in the order of the tones' names; `persona/room/<slug>` for each room layer, in slug
-  order; then the lore's layers in the index's order, `lore` for the entries above every section and
-  `lore/<heading>` for each section. Each layer's description says what it is: a lore section's is its
-  heading, and a room layer's names the tone its tone line chooses. A persona layer whose text is empty
-  stands with no piece, and a section with no entry is no layer.
+- **The layers, positioned from zero in this order:** `persona` for the base layer; then the lore's layers in
+  the index's order, `lore` for the entries above every section and `lore/<heading>` for each section. Each
+  layer's description says what it is, a lore section's being its heading. The `persona` layer stands with no
+  piece where the base layer's text is empty, and a section with no entry is no layer.
 - **A section of the lore index** is a level-two heading. An entry belongs to the section whose heading
   stands last above it, and an entry above every such heading belongs to none. Sections with the same
   heading are one layer.
-- **A persona piece** is one memory per layer file whose text is not empty: type `persona`, its layer's name as its key, position
-  zero in its layer, and as its text the layer as its reader takes it (`format.md`), trimmed and, for a room
-  layer, what follows its tone line. Its placeholders stay as they stand. Its labels are `source`, the
-  file's path in the tree, and for a room layer with a tone line `tone`, the name the line gives. Its
-  importance is 8.
+- **The persona piece** is one memory, where the base layer's text is not empty: type `persona`, `persona` as
+  its key, position zero in its layer, and as its text the layer as its reader takes it (`format.md`). Its
+  placeholders stay as they stand. Its label is `source`, the file's path in the tree. Its importance is 8.
 - **A lore piece** is one memory per index entry: type `lore`, `lore/<slug>` as its key, the entry's
   position as its position, its section's layer, and as its text the entry's chunk, trimmed. Its labels are
   `source`, the chunk's path in the tree, `title`, the entry's title, and `scope`, the entry's scope tag

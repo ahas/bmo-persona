@@ -1,33 +1,16 @@
 # Format
 
 The shape the content's readers rely on. The repository's tests hold the content to it, so a reader that
-keeps to this document reads the content the way the source tree's readers did.
+keeps to this document reads the content as it is meant.
 
-## Persona layers
+## The persona layer
 
-`layers/` holds three kinds of layer. Each file is markdown, and a reader takes its text trimmed of
-surrounding white space; a missing file reads as empty.
-
-- **The base layer, `layers/base.md`:** the base persona, BMO's character and its manner of speech, the
-  same in every room. A chat agent's system prompt opens with it, before the chat line's own prompt, under
-  the persona header its reader keeps; with an empty base layer the prompt carries none.
-- **The tone layers, one file per tone, named by the tone:** `layers/cynical.md`. A tone layer is laid over
-  the base layer for a room that takes it, under the tone header its reader keeps.
-- **The room layers, `layers/rooms/<slug>.md`:** what one room is and the rules that hold in it alone, laid
-  over the tone layer under the room header its reader keeps. A room with no file, or an empty one, has no room
-  layer. No layer lists a room's people: who a person is, what they are called and how BMO speaks to them
-  are the brain's memories about that person, under the base layer's manner by person, which speaks 반말 to
-  the owner alone and to everyone else 존댓말 with their messenger name and 님.
-
-### A room layer's tone line
-
-- **A room layer may open with a tone line:** `tone:`, optional spaces or tabs, the tone's name as one run of
-  characters with no white space, optional spaces or tabs, then the end of the line.
-- **The name chooses the tone layer** of the same name; `none` chooses no tone layer.
-- **The rest of the file after the tone line, trimmed, is the room layer.** A file with no tone line is all
-  room layer, and which tone the room takes is then its reader's default. No room layer in this repository
-  carries a tone line.
-- **Every tone line in this repository names a tone layer that exists, or `none`.**
+`layers/base.md` is the base persona, BMO's character and its manner of speech, the same in every room. It is
+markdown, and a reader takes its text trimmed of surrounding white space; a missing file reads as empty. A chat
+agent's system prompt opens with it, before the chat line's own prompt, under the persona header its reader
+keeps; with an empty layer the prompt carries none. It lists no people: who a person is, what they are called
+and how BMO speaks to them are the brain's memories about that person, under the layer's manner by person,
+which speaks 반말 to the owner alone and to everyone else 존댓말 with their messenger name and 님.
 
 ## Lore
 
@@ -51,15 +34,14 @@ surrounding white space; a missing file reads as empty.
 
 ## Placeholders
 
-A personal value in a persona layer is replaced by a placeholder; `inventory.md` 「Placeholders」 is its whole
-statement, and in short:
+A personal value in the persona layer is replaced by a placeholder.
 
 - **A placeholder is two opening braces, a key and two closing braces.** A key is one or more words of lowercase
   ASCII letters, digits and hyphens, joined by dots.
-- **Only the documented keys appear:** `owner.name` and `owner.id` in any layer, and in a room layer
-  `room.title`, `bot-<n>.name` and `bot-<n>.handle`, where `<n>` is a number from one.
-- **A placeholder stands for the exact text it replaced.** Filling every placeholder in a layer with its value
+- **Only the keys `owner.name` and `owner.id` appear.** Their values are the deployment's, kept outside every
+  repository.
+- **A placeholder stands for the exact text it replaced.** Filling every placeholder in the layer with its value
   gives back the layer as its reader read it before, byte for byte.
-- **A reader never sees a placeholder.** The deployment fills them in before the layers reach their reader
+- **A reader never sees a placeholder.** The deployment fills them in before the layer reaches its reader
   (`boundary.md`).
 - **The lore holds no placeholders.**

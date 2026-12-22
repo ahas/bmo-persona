@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use rusqlite::{Connection, params};
 
 use crate::Error;
-use crate::content::{Content, LayerKind};
+use crate::content::{BASE_LAYER, Content};
 
 /// The version of the file's shape the brain reads.
 pub const SHAPE: i64 = 1;
@@ -66,24 +66,12 @@ pub struct BrainFile {
   pub memories: Vec<Memory>,
 }
 
-/// A persona layer's name and description.
-fn persona_layer(kind: &LayerKind) -> Layer {
-  let (name, description) = match kind {
-    LayerKind::Base => ("persona".to_owned(), "The base persona.".to_owned()),
-    LayerKind::Tone(tone) => (
-      format!("persona/tone/{tone}"),
-      format!("The {tone} tone layer, laid over the base persona."),
-    ),
-    LayerKind::Room { slug, tone } => {
-      let laid = match tone.as_deref() {
-        Some("none") => "taking no tone layer".to_owned(),
-        Some(tone) => format!("laid over the {tone} tone layer"),
-        None => "taking its reader's default tone".to_owned(),
-      };
-      (format!("persona/room/{slug}"), format!("The {slug} room layer, {laid}."))
-    }
-  };
-  Layer { name, description }
+/// The base persona's layer.
+fn persona_layer() -> Layer {
+  Layer {
+    name: "persona".to_owned(),
+    description: "The base persona.".to_owned(),
+  }
 }
 
 /// A lore section's layer: `lore/<heading>`, or `lore` for the entries no section holds.
@@ -105,30 +93,19 @@ impl BrainFile {
   pub fn of(content: &Content, name: &str) -> Self {
     let mut layers = Vec::new();
     let mut memories = Vec::new();
-    for layer in &content.persona {
-      let named = persona_layer(&layer.kind);
-      if layer.text.is_empty() {
-        layers.push(named);
-        continue;
-      }
-      let mut labels = BTreeMap::from([("source".to_owned(), layer.source.clone())]);
-      if let LayerKind::Room {
-        tone: Some(tone), ..
-      } = &layer.kind
-      {
-        labels.insert("tone".to_owned(), tone.clone());
-      }
+    let persona = persona_layer();
+    if !content.base.is_empty() {
       memories.push(Memory {
-        key: named.name.clone(),
+        key: persona.name.clone(),
         kind: "persona",
-        text: layer.text.clone(),
-        layer: layers.len(),
+        text: content.base.clone(),
+        layer: 0,
         position: 0,
         importance: PERSONA_IMPORTANCE,
-        labels,
+        labels: BTreeMap::from([("source".to_owned(), BASE_LAYER.to_owned())]),
       });
-      layers.push(named);
     }
+    layers.push(persona);
     for section in &content.lore {
       let named = lore_layer(section.heading.as_deref());
       let at = match layers.iter().position(|layer| layer.name == named.name) {
