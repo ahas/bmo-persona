@@ -8,6 +8,10 @@ index of chunks the agent is offered as reference. Personal values in the base l
 from the deployment's own configuration. The repository runs no service: its checks hold the content to the
 format its readers rely on, and its installer writes it as a brain file for the chat agent's brain.
 
+The content is optional: no install of the set holds it. Add it once your supervisor is registered, with
+`bmo extension add bmo-persona` on a package install or `bmo-testbed install --add bmo-persona` on an install from
+source.
+
 ## Layout
 
 | Folder | Holds |

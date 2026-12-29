@@ -56,12 +56,14 @@ shape 1.
 
 ## How a deployment places the content
 
+- **The content is optional.** No preset of the set holds this repository: it is added to an install by name, once
+  the supervisor is registered, which makes its brain.
 - **The content reaches the brain as the brain file alone;** no file of this repository is copied into another
-  unit's tree. On a fresh install the after-step `install.toml` declares writes the file and injects it into the
-  chat agent's brain; otherwise the operator runs the installer and injects the file.
+  unit's tree. Where the repository is added to an install, the after-step `install.toml` declares writes the file
+  and injects it into the chat agent's brain; otherwise the operator runs the installer and injects the file.
 - **The placeholders' values are the deployment's** (`format.md`, 「Placeholders」): a values file in its data
-  root, kept outside every repository. The install declaration writes it, and bmo-agency fills the base persona
-  from it.
+  root, kept outside every repository. The install declaration writes it and names it in the agency's settings, and
+  bmo-agency fills the base persona from it.
 - **This repository's testbed declaration declares no deployment of its own.**
 
 ## Who receives what

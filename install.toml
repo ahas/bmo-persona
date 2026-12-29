@@ -1,7 +1,8 @@
-# What installing the chat agent's persona and lore on a fresh machine needs, read by the testbed's install verb
-# (bmo-testbed's docs/install.md, 「The install declaration」). The repository deploys nothing: its after-step injects
-# the brain file into the chat agent's brain (docs/boundary.md, 「How a deployment places the content」 and
-# 「The brain file」). It runs once the brain is live and the chat agent is registered, which makes its brain.
+# What adding the chat agent's persona and lore to an install needs, read by the testbed's install verb
+# (bmo-testbed's docs/install.md, 「The install declaration」). This is optional content no preset holds: it is added
+# by name, and only once the supervisor is registered, which makes the brain it goes into. The repository deploys
+# nothing: its after-step injects the brain file into that brain (docs/boundary.md, 「How a deployment places the
+# content」 and 「The brain file」).
 
 install = 1
 
@@ -37,6 +38,12 @@ text = '''
 name = "{{input.persona.owner-name}}"
 id = "{{input.receiver.owner-sender}}"
 '''
+
+# The values file the agency fills the base persona from.
+[[line]]
+file = "env/agency.env"
+key = "AGENCY_PERSONA_VALUES"
+value = "{{data_root}}/env/persona.toml"
 
 # Where the after-step reaches the chat agent's brain, and the keys the agency files that brain under.
 [[settings]]
